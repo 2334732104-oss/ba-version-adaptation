@@ -35,6 +35,10 @@
 | [docs/06-upgrade-path-193-to-196.md](docs/06-upgrade-path-193-to-196.md) | 一次真实升级路径的抽象记录（含各阶段检查清单） |
 | [docs/07-cash-shop-desteam.md](docs/07-cash-shop-desteam.md) | 商城"去平台化"改造：实现思路、效果与限制 |
 | [docs/08-faq.md](docs/08-faq.md) | 常见问题：症状 → 判断依据 → 处理 |
+| [docs/09-field-contract-debugging.md](docs/09-field-contract-debugging.md) | 客户端/服务端字段契约排查：数据发了但 UI 为空 |
+| [docs/10-startup-preflight.md](docs/10-startup-preflight.md) | 启动顺序与前置检查：服务端 → Steam/mitm → 客户端 |
+| [docs/11-practice-log-2026-12-13.md](docs/11-practice-log-2026-12-13.md) | 2026-12-13 实战记录：成果、坑、限制 |
+| [docs/12-sanitized-patches.md](docs/12-sanitized-patches.md) | 补丁脱敏规范与可公开模板 |
 
 ## 代码骨架
 
@@ -43,6 +47,10 @@
 - `pe_tools.py` — PE 段表解析、RVA↔文件偏移换算、`.pdata` 函数边界查找
 - `sigscan.py` — 带通配符的特征扫描与唯一性统计
 - `patch.py` — 带备份与清单的补丁应用/回滚（apply / verify / revert）
+- `redact_manifest.py` — 把私有补丁清单脱敏成可公开版本
+- `patch_manifest.example.json` — 已脱敏的清单模板
+
+参考实现放在 `reference/server-side/`，只保留字段契约/启动顺序这类**不含偏移和密钥**的代码形状。
 
 ## 使用限制
 
@@ -68,6 +76,13 @@
 3. **你知晓**改动可能被客户端/服务端的完整性机制检测到，并承担由此产生的后果；
 4. **你自行确认**所在地区的法律法规，并对自己的行为负责；
 5. 若你发现本仓库内容无意中涉及第三方权利，请**停止使用并联系删除**，而不是继续传播。
+
+## 公开仓库边界
+
+- 不放游戏资源、客户端二进制、数据库、存档；
+- 不放绝对偏移、精确特征字节、原始/补丁后字节；
+- 不放 token、密钥、证书、账号或可复现的完整部署包；
+- 补丁只以**行为描述 + 脱敏模板**的形式出现。
 
 ## License
 

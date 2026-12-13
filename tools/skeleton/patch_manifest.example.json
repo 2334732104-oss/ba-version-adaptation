@@ -1,0 +1,20 @@
+{
+  "name": "platform-price-failure-does-not-block",
+  "target": {
+    "class": "<client-class>",
+    "method": "<client-method>"
+  },
+  "locator": {
+    "kind": "signature",
+    "signature": "<REDACTED>"
+  },
+  "mutation": {
+    "kind": "branch",
+    "description": "让价格失败分支继续到后续流程，而不是直接终止"
+  },
+  "verification": [
+    "目标界面可打开",
+    "商品状态不再全部不可购买",
+    "客户端日志无新增异常"
+  ]
+}
