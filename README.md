@@ -40,6 +40,7 @@
 | [docs/11-practice-log-2026-12-13.md](docs/11-practice-log-2026-12-13.md) | 2026-12-13 实战记录：成果、坑、限制 |
 | [docs/12-sanitized-patches.md](docs/12-sanitized-patches.md) | 补丁脱敏规范与可公开模板 |
 | [docs/13-announcement-webview-and-loading.md](docs/13-announcement-webview-and-loading.md) | 公告 WebView 自动关闭与启动加载时间线 |
+| [docs/14-memory-lobby-implementation.md](docs/14-memory-lobby-implementation.md) | 记忆大厅 Live2D：服务端到客户端的完整实现路径 |
 
 ## 代码骨架
 
