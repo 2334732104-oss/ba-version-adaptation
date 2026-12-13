@@ -39,6 +39,7 @@
 | [docs/10-startup-preflight.md](docs/10-startup-preflight.md) | 启动顺序与前置检查：服务端 → Steam/mitm → 客户端 |
 | [docs/11-practice-log-2026-12-13.md](docs/11-practice-log-2026-12-13.md) | 2026-12-13 实战记录：成果、坑、限制 |
 | [docs/12-sanitized-patches.md](docs/12-sanitized-patches.md) | 补丁脱敏规范与可公开模板 |
+| [docs/13-announcement-webview-and-loading.md](docs/13-announcement-webview-and-loading.md) | 公告 WebView 自动关闭与启动加载时间线 |
 
 ## 代码骨架
 
