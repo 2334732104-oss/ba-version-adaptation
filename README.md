@@ -43,6 +43,7 @@
 | [docs/14-memory-lobby-implementation.md](docs/14-memory-lobby-implementation.md) | 记忆大厅 Live2D：服务端到客户端的完整实现路径 |
 | [docs/15-shop-billing-orderlist.md](docs/15-shop-billing-orderlist.md) | 商城点击卡住：Billing 历史订单交换修复 |
 | [docs/16-shop-failfast-error-path.md](docs/16-shop-failfast-error-path.md) | 商城快速失败：服务端错误路径与客户端边界 |
+| [docs/17-daily-reset-random-systems.md](docs/17-daily-reset-random-systems.md) | 每日刷新与随机系统审计 |
 
 ## 代码骨架
 
