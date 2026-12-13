@@ -177,3 +177,11 @@
 - 真实补丁偏移/字节/特征；
 - 密钥、token、账号、存档；
 - 可复现的完整私服部署包。
+## 八、绝版学生对齐结果（20:10 补记）
+
+- 魔法少女两名已补：`10129 鈴美(魔法少女)`、`20051 澪紗(魔法少女)`，账号学生数 121 → 123。
+- 全量审计：`CharacterExcel` 中 `IsPlayable=true` 且不在卡池/商店发放的条目共 78 个；其中 71 个账号已拥有，剩余 7 个：
+  - `10099 星野(武裝)`、`10144 小旬(泳裝)`：`ProductionStep=Release`，但 `CollectionVisible=false`；
+  - `19018 響`、`19019 花凛`、`19020 沙耶`、`19021 優香`、`29012 晴`：`ProductionStep=0`（未实装/NPC 形态），`CollectionVisible=false`。
+- 结论：这 7 个不是漏发，而是客户端不可收集/未实装形态；强塞 `CharacterDB` 可能造成学生列表/详情异常，因此不做强制对齐。
+- 调试接口已补充 `IsPlayableCharacter / IsNPC / IsDummy / ProductionStep / CollectionVisible / Collectible` 字段，方便后续版本复测。
