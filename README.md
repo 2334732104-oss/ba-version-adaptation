@@ -41,6 +41,7 @@
 | [docs/12-sanitized-patches.md](docs/12-sanitized-patches.md) | 补丁脱敏规范与可公开模板 |
 | [docs/13-announcement-webview-and-loading.md](docs/13-announcement-webview-and-loading.md) | 公告 WebView 自动关闭与启动加载时间线 |
 | [docs/14-memory-lobby-implementation.md](docs/14-memory-lobby-implementation.md) | 记忆大厅 Live2D：服务端到客户端的完整实现路径 |
+| [docs/15-shop-billing-orderlist.md](docs/15-shop-billing-orderlist.md) | 商城点击卡住：Billing 历史订单交换修复 |
 
 ## 代码骨架
 
