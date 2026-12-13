@@ -1,0 +1,15 @@
+﻿# binaries and game data must never be committed
+*.dll
+*.exe
+*.db
+*.bundle
+*.bytes
+*.zip
+*.pdb
+*.sys
+backups/
+logs/
+*.log
+__pycache__/
+.venv/
+manifest.local.json
