@@ -63,7 +63,35 @@ SHITTIM_GATEWAY_SESSION_TIMEOUT_MINUTES=0
 
 这不是让客户端动态重新握手，而是服务端保留旧会话密钥，使跨夜/休眠后旧 key 仍可被接受。
 
-## 三、代理边界
+## 三、跨夜黑屏完整链路（2026-12-14）
+
+一次真实复现：
+
+- 客户端 2026-12-13 23:09 启动后一直未重启；
+- 服务端 AES 会话默认 30 分钟过期并清理；
+- 次日 09:13 客户端从休眠恢复，继续使用旧 key 发 gateway 请求；
+- 服务端日志出现：
+  - `Gateway payload could not be decoded`
+  - `KeyLength=32 / IvLength=32`
+  - `Protocol = None(0)`
+  - `ErrorCode=500`
+- 客户端卡在黑屏，没有正常回到标题页；
+- 第一次重启客户端时又遇到旧进程/UnityCrashHandler 的单实例锁，弹出：
+  - `Fatal error`
+  - `Another instance is already running`
+- 清理旧进程后只启动一个客户端，重新握手成功：
+  - `Queuing_GetAuthTicket` 200
+  - `Account_LoginSync` 200
+
+### 恢复步骤
+
+1. 结束 `BlueArchive` 和 `UnityCrashHandler64`；
+2. 确认没有第二个客户端实例；
+3. 只启动一个客户端；
+4. 服务端保留旧 AES 会话，避免再次 30 分钟过期。
+
+## 四、代理边界
+
 
 开启系统代理后，本地 `*.nexon.com` 必须绕过代理，否则：
 
@@ -77,7 +105,7 @@ Queuing_GetAuthTicket -> 空响应 -> 客户端卡 loading
 - 客户端启动脚本设置 `NO_PROXY`；
 - GitHub/浏览器继续走代理，游戏本地直连。
 
-## 四、验证
+## 五、验证
 
 - 服务端重建成功；
 - 客户端重新登录成功；
@@ -86,10 +114,20 @@ Queuing_GetAuthTicket -> 空响应 -> 客户端卡 loading
 - 未再出现旧密钥解密错误；
 - 日常边界代码已统一为 00:00。
 
-## 五、边界
+## 六、边界
 
 - 不改客户端二进制；
 - 不改 Excel 活动时间戳；
 - 不改商城逻辑；
 - 不改原版握手协议；
 - 不引入外部转发。
+
+## 七、其他已知问题
+
+- 活动内容区域访客只在区域第一次创建时随机一次，之后不刷新，和课程表原问题同类；
+- 服务端没有统一的每日 00:00 主动调度器，多数日常仍是请求时惰性执行；
+- 月卡每日份额由后台服务发放，但直接入账，不走邮箱；
+- 没有通用的每日系统奖励邮件机制；
+- 活动/卡池的 Excel 时间戳可能仍是 04:00，需要单独做数据级调整；
+- 商城的快速失败实验会导致客户端回标题页，见 `docs/16-shop-failfast-error-path.md`；
+- 本地 `*.nexon.com` 必须绕过系统代理，否则 `Queuing_GetAuthTicket` 会收到空响应并卡 loading。
